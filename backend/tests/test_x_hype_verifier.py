@@ -8,7 +8,7 @@ import httpx
 import pytest
 from fastapi.testclient import TestClient
 
-from app import aggregator, main
+from app import aggregator, exporters, main
 from app.collectors import x_radar
 from app.collectors.x_radar import RawXSignal, collect_x_signals, resolve_x_post_input
 from app.hardware import build_tco_comparison, estimate_hardware_profile
@@ -248,6 +248,11 @@ def test_x_radar_fastapi_endpoints(tmp_path, monkeypatch):
     monkeypatch.setattr(aggregator, "SNAPSHOTS_DIR", tmp_path / "snapshots")
     monkeypatch.setattr(aggregator, "LATEST_REPORT_FILE", tmp_path / "latest-report.json")
     monkeypatch.setattr(x_radar, "X_RADAR_CONFIG_FILE", tmp_path / "x_radar_config.json")
+    # Redirect every artifact written by save_report_state so tests never touch real project files.
+    monkeypatch.setattr(aggregator, "FRONTEND_PUBLIC_DIR", tmp_path / "public")
+    (tmp_path / "public").mkdir(parents=True, exist_ok=True)
+    monkeypatch.setattr(exporters, "LATEST_MD_FILE", tmp_path / "latest-cfo-brief.md")
+    monkeypatch.setattr(exporters, "LATEST_CSV_FILE", tmp_path / "latest-models.csv")
     (tmp_path / "snapshots").mkdir(parents=True, exist_ok=True)
     monkeypatch.setenv("BOT_LLM_ENABLED", "false")
 
