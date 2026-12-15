@@ -32,7 +32,7 @@ export function TopBar(p: Props) {
             <div className="min-w-0">
               <div className="flex flex-wrap items-baseline gap-x-2">
                 <h1 className="font-serif text-[21px] font-semibold leading-tight tracking-[-0.01em] text-ink">
-                  Open-Weight AI Intelligence Portal
+                  Local Model Dashboard
                 </h1>
                 <span className="hidden text-[12px] text-muted md:inline">CFO &amp; AI Capital Allocation Committee</span>
               </div>

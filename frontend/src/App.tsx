@@ -321,7 +321,7 @@ export default function App() {
         <div className="print-only">
           <div className="rule mb-2 pt-1" />
           <div className="flex items-baseline justify-between">
-            <div className="font-serif text-[24px] font-medium">Open-Weight AI Board Pack · {report.report_period}</div>
+            <div className="font-serif text-[24px] font-medium">Local Model Dashboard · {report.report_period}</div>
             <div className="text-[10px] text-muted">
               Prepared for {report.executive_summary.generated_for} · Report #{report.report_id} · {fmtDateTime(report.generated_at)}
             </div>
