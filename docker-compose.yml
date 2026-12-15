@@ -1,0 +1,16 @@
+services:
+  local-model-reporter:
+    build: .
+    container_name: local-model-reporter
+    ports:
+      - "8000:8000"
+    environment:
+      - BOT_LLM_BASE_URL=${BOT_LLM_BASE_URL:-http://host.docker.internal:8080/v1}
+      - BOT_LLM_MODEL=${BOT_LLM_MODEL:-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB}
+      - BOT_LLM_ENABLED=${BOT_LLM_ENABLED:-true}
+      - ARTIFICIAL_ANALYSIS_API_KEY=${ARTIFICIAL_ANALYSIS_API_KEY:-}
+    volumes:
+      - ./data:/app/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped

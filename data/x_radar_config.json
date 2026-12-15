@@ -1,0 +1,31 @@
+{
+  "enabled": true,
+  "watched_handles": [
+    "deepseek_ai",
+    "Alibaba_Qwen",
+    "NVIDIAAI",
+    "AIatMeta",
+    "MistralAI",
+    "huggingface",
+    "Kimi_Moonshot",
+    "ZhipuAI",
+    "GoogleDeepMind",
+    "allen_ai",
+    "UnslothAI",
+    "lmarena_ai",
+    "ArtificialAnlys"
+  ],
+  "keywords": [
+    "open weights",
+    "open-weight",
+    "Apache 2.0",
+    "MIT license",
+    "GGUF",
+    "huggingface.co"
+  ],
+  "rss_feed_urls": [],
+  "include_public_fallback": true,
+  "x_api_configured": false,
+  "active_mode": "public_social_radar",
+  "updated_at": "2026-12-15T06:19:34.650775+00:00"
+}

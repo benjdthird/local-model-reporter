@@ -1,0 +1,77 @@
+{
+  "recommended_strategy_summary": "Multi-tier cadence balances speed with signal quality: Daily fast market radar detects viral launches and abliterated governance risks, Twice-Weekly benchmark sync aligns with Epoch AI / LMArena / LiveBench leaderboard updates, and Weekly CFO Digests + Monthly Capital Reviews deliver decision-ready board packs without alert fatigue.",
+  "tiers": [
+    {
+      "id": "daily_radar",
+      "name": "Tier 1: Fast Market & Governance Radar",
+      "cadence_label": "Daily at 06:00 UTC (24h)",
+      "cron_expression": "0 6 * * *",
+      "interval_hours": 24,
+      "sources": [
+        "Hugging Face Hub",
+        "OpenRouter Catalog"
+      ],
+      "purpose": "Detect newly released open-weight drops, API price cuts, and trending abliterated variants.",
+      "rationale": "Open-weight labs release weights and derivative GGUFs daily; 24h polling catches critical governance risks (abliterated forks) and price drops immediately at near-zero API cost.",
+      "next_run_utc": "2026-12-16T06:20:34.669667+00:00",
+      "last_run_utc": "2026-12-15T06:20:34.669667+00:00",
+      "enabled": true
+    },
+    {
+      "id": "twice_weekly_benchmarks",
+      "name": "Tier 2: 3rd-Party Benchmark Sync",
+      "cadence_label": "Twice Weekly (Mon & Thu 07:00 UTC)",
+      "cron_expression": "0 7 * * 1,4",
+      "interval_hours": 84,
+      "sources": [
+        "Epoch AI",
+        "LMArena",
+        "LiveBench",
+        "Artificial Analysis (Optional)"
+      ],
+      "purpose": "Re-ingest independent evaluations, ECI scores, Bradley-Terry Elos, and closed-frontier ceilings.",
+      "rationale": "Independent human arenas and contamination-free benchmarks require days to accumulate statistically valid vote cohorts; twice-weekly sync keeps parity metrics fresh without churn.",
+      "next_run_utc": "2026-12-18T18:20:34.669667+00:00",
+      "last_run_utc": "2026-12-15T06:20:34.669667+00:00",
+      "enabled": true
+    },
+    {
+      "id": "weekly_cfo_digest",
+      "name": "Tier 3: CFO Executive Digest & Board Pack",
+      "cadence_label": "Weekly (Mon 08:00 UTC)",
+      "cron_expression": "0 8 * * 1",
+      "interval_hours": 168,
+      "sources": [
+        "All Verified Sources",
+        "Hardware & TCO Engine"
+      ],
+      "purpose": "Publish timestamped snapshot, week-over-week delta, Markdown Executive Brief, and CSV Ledger.",
+      "rationale": "Gives finance and engineering leadership a crisp weekly capital-allocation briefing covering frontier parity shifts, self-host break-evens, and compliance alerts.",
+      "next_run_utc": "2026-12-22T06:20:34.669667+00:00",
+      "last_run_utc": "2026-12-15T06:20:34.669667+00:00",
+      "enabled": true
+    },
+    {
+      "id": "monthly_deep_dive",
+      "name": "Tier 4: Monthly CapEx & Governance Audit",
+      "cadence_label": "Monthly (1st Day 09:00 UTC)",
+      "cron_expression": "0 9 1 * *",
+      "interval_hours": 720,
+      "sources": [
+        "All Verified Sources",
+        "Historical Snapshots"
+      ],
+      "purpose": "Audit 30-day GPU CapEx amortization, hardware tier shifts, and license/jurisdiction risk.",
+      "rationale": "Synchronizes AI infrastructure procurement decisions with monthly corporate CapEx and vendor-risk committee schedules.",
+      "next_run_utc": "2027-01-14T02:47:56.838565+00:00",
+      "last_run_utc": null,
+      "enabled": true
+    }
+  ],
+  "flash_alert_rules": [
+    "Immediate Flash Alert when a permissive native open-weight model reaches >= 90% normalized frontier parity.",
+    "Critical Governance Alert when an abliterated (refusal-removed) variant enters top trending or > 50K monthly downloads.",
+    "Cost Shift Alert when OpenRouter blended API price drops >= 25% vs. prior snapshot, moving self-host break-even."
+  ],
+  "updated_at": "2026-12-15T06:20:34.669667+00:00"
+}
